@@ -1,0 +1,27 @@
+# Database Configuration
+connections:
+  primary:
+    driver: "postgresql"
+    host: ${DB_HOST:localhost}
+    port: ${DB_PORT:5432}
+    database: ${DB_NAME:app_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:}
+    pool:
+      min_size: 1
+      max_size: 10
+      timeout: 30
+
+  replica:
+    driver: "postgresql"
+    host: ${DB_REPLICA_HOST:localhost}
+    port: ${DB_PORT:5432}
+    database: ${DB_NAME:app_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:}
+    readonly: true
+
+migrations:
+  table_name: "schema_migrations"
+  location: "migrations/"
+  validate_on_start: true

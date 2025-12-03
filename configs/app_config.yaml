@@ -1,0 +1,27 @@
+# Application Configuration
+app:
+  name: "Config Manager"
+  version: "1.0.0"
+  debug: false
+  environment: "production"
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  workers: 4
+  timeout: 30
+
+database:
+  host: "localhost"
+  port: 5432
+  name: "config_db"
+  user: "admin"
+  pool_size: 10
+  retry_attempts: 3
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+  max_size: "10MB"
+  backup_count: 5
